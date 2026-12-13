@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reef Relay — Coral Rescue Tactics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">◉</div>
+      <div>
+        <h1>REEF RELAY</h1>
+        <p>Coral rescue tactics · divers vs rogue drones</p>
+      </div>
+    </div>
+    <div id="objective" class="objective"></div>
+    <div class="top-actions">
+      <button id="soundBtn" type="button">Sound: on</button>
+      <button id="restartBtn" type="button">Restart mission</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="boardWrap">
+      <canvas id="board" width="864" height="576" aria-label="Tactics board"></canvas>
+      <div id="banner" class="hidden"></div>
+      <div id="legend">
+        <span><i class="sw move"></i>move range</span>
+        <span><i class="sw attack"></i>attack range</span>
+        <span><i class="sw kelp"></i>kelp = cover, slow</span>
+        <span><i class="sw current"></i>current pushes east</span>
+        <span><i class="sw vent"></i>vent = +2 dmg taken</span>
+        <span><i class="sw rock"></i>coral rock blocks</span>
+      </div>
+    </section>
+
+    <aside id="panel">
+      <section class="card" id="turnCard">
+        <h2>Turn order</h2>
+        <ol id="turnOrder"></ol>
+      </section>
+
+      <section class="card" id="unitCard">
+        <h2 id="unitTitle">Unit</h2>
+        <div id="unitBody"></div>
+        <div id="abilityRow"></div>
+      </section>
+
+      <section class="card" id="previewCard">
+        <h2>Damage preview</h2>
+        <div id="previewBody">Select a highlighted tile or an enemy in range.</div>
+        <button id="confirmBtn" type="button" class="primary hidden">Confirm</button>
+      </section>
+
+      <section class="card" id="missionCard">
+        <h2>Campaign</h2>
+        <div id="missionRow"></div>
+        <p id="campaignNote"></p>
+      </section>
+
+      <section class="card" id="logCard">
+        <h2>Battle log</h2>
+        <ul id="log"></ul>
+      </section>
+
+      <button id="endBtn" type="button" class="primary big">End activation (E)</button>
+      <p class="keys">Mouse: click tile / enemy · Arrows: cursor · Enter: confirm · 1–3: abilities</p>
+    </aside>
+  </main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
